@@ -6,68 +6,53 @@
 <title>AFIQ AI SIGNAL PRO</title>
 <style>
 *{box-sizing:border-box}
-body{
- margin:0;background:#080d14;color:#e8edf5;
- font-family:Arial,sans-serif;padding:18px
-}
-.header{display:flex;justify-content:space-between;align-items:center}
-h2{margin:0;color:#65aaff}
-.badge{background:#17283a;padding:8px 12px;border-radius:20px;color:#65aaff;font-size:12px}
-.card{
- background:#111b28;border:1px solid #26364a;
- border-radius:14px;padding:17px;margin-top:16px
-}
+body{margin:0;background:#080d14;color:#e8edf5;font-family:Arial;padding:18px}
+h2{color:#65aaff}
+.card{background:#111b28;border:1px solid #26364a;border-radius:14px;padding:17px;margin-top:16px}
 .label{font-size:12px;color:#8da0b8}
-.value{font-size:25px;font-weight:bold;margin-top:8px}
-.wait{color:#ffc65c}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.signal{
- text-align:center;padding:22px;background:#182536;
- border-radius:12px;margin-top:14px
-}
-.signal h1{font-size:32px;margin:8px;color:#ffc65c}
-.row{display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px solid #26364a}
+.value{font-size:26px;font-weight:bold;margin-top:8px}
+.row{display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px solid #26364a;gap:10px}
+.orange{color:#ffc65c}
 .green{color:#31d69a}
 .red{color:#ff6575}
-.orange{color:#ffc65c}
-.method{display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px solid #26364a}
+.signal{text-align:center;padding:22px;background:#182536;border-radius:12px;margin-top:14px}
+.signal h1{font-size:34px;color:#ffc65c}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .small{font-size:12px;color:#8da0b8;line-height:1.6}
-button{
- width:100%;padding:13px;border:0;border-radius:9px;
- background:#2478db;color:white;font-size:15px;margin-top:12px
-}
-input{
- width:100%;padding:12px;background:#080d14;color:white;
- border:1px solid #34465d;border-radius:8px;margin-top:8px
-}
-.footer{text-align:center;color:#64758a;font-size:11px;margin:22px 0}
 </style>
 </head>
 <body>
 
-<div class="header">
- <div>
-  <h2>AFIQ AI</h2>
-  <div class="small">SIGNAL PRO • TRADING DASHBOARD</div>
- </div>
- <span class="badge">● SYSTEM ONLINE</span>
-</div>
+<h2>AFIQ AI SIGNAL PRO</h2>
+<div class="small">TRADING DASHBOARD • XAUUSD</div>
 
 <div class="card">
  <div class="label">INSTRUMENT</div>
- <div class="value">XAUUSD <span class="small">GOLD / USD</span></div>
+ <div class="value">XAUUSD GOLD / USD</div>
  <div class="row">
-  <span class="label">Broker</span><b>JustMarkets</b>
+  <span>Broker</span><b>JustMarkets</b>
  </div>
  <div class="row">
-  <span class="label">Data feed</span><span class="orange">Belum disambungkan</span>
+  <span>Live Gold Price</span>
+  <b id="price" class="green">Loading...</b>
+ </div>
+ <div class="row">
+  <span>Data Status</span>
+  <b id="status" class="orange">Connecting...</b>
+ </div>
+ <div class="row">
+  <span>Last Update</span>
+  <span id="updated">---</span>
+ </div>
+ <div class="small">
+  Data source: <a href="https://xaus.com/api/" style="color:#65aaff">XAUS</a>
  </div>
 </div>
 
 <div class="signal">
  <div class="label">AI MARKET DIRECTION</div>
  <h1>WAIT</h1>
- <div class="small">Menunggu data pasaran dan pengesahan setup</div>
+ <div class="small">Menunggu analisis dan pengesahan setup</div>
 </div>
 
 <div class="grid">
@@ -91,46 +76,70 @@ input{
 
 <div class="card">
  <h3>TIMEFRAME SCANNER</h3>
- <div class="row"><span>H4 — Main Structure</span><b class="orange">WAIT</b></div>
- <div class="row"><span>H1 — Trend Direction</span><b class="orange">WAIT</b></div>
- <div class="row"><span>M15 — Main Setup</span><b class="orange">WAIT</b></div>
- <div class="row"><span>M5 — Entry Confirmation</span><b class="orange">WAIT</b></div>
- <div class="row"><span>M1 — Entry Detail</span><b class="orange">WAIT</b></div>
+ <div class="row"><span>H4 Structure</span><b class="orange">WAIT</b></div>
+ <div class="row"><span>H1 Trend</span><b class="orange">WAIT</b></div>
+ <div class="row"><span>M15 Setup</span><b class="orange">WAIT</b></div>
+ <div class="row"><span>M5 Confirmation</span><b class="orange">WAIT</b></div>
+ <div class="row"><span>M1 Entry</span><b class="orange">WAIT</b></div>
 </div>
 
 <div class="card">
  <h3>6 TECHNICAL CONFIRMATIONS</h3>
- <div class="method"><span>CRT</span><b class="orange">PENDING</b></div>
- <div class="method"><span>FVG</span><b class="orange">PENDING</b></div>
- <div class="method"><span>MSS / CHoCH</span><b class="orange">PENDING</b></div>
- <div class="method"><span>MSNR</span><b class="orange">PENDING</b></div>
- <div class="method"><span>Momentum Candle</span><b class="orange">PENDING</b></div>
- <div class="method"><span>Liquidity Sweep</span><b class="orange">PENDING</b></div>
+ <div class="row"><span>CRT</span><b class="orange">PENDING</b></div>
+ <div class="row"><span>FVG</span><b class="orange">PENDING</b></div>
+ <div class="row"><span>MSS / CHoCH</span><b class="orange">PENDING</b></div>
+ <div class="row"><span>MSNR</span><b class="orange">PENDING</b></div>
+ <div class="row"><span>Momentum</span><b class="orange">PENDING</b></div>
+ <div class="row"><span>Liquidity Sweep</span><b class="orange">PENDING</b></div>
 </div>
 
 <div class="card">
  <h3>MARKET CONDITION</h3>
- <div class="row"><span>Market Structure</span><b class="orange">UNKNOWN</b></div>
- <div class="row"><span>Trend Strength</span><b class="orange">UNKNOWN</b></div>
+ <div class="row"><span>Market Structure</span><b>UNKNOWN</b></div>
+ <div class="row"><span>Trend Strength</span><b>UNKNOWN</b></div>
  <div class="row"><span>Signal Status</span><b class="orange">WAITING</b></div>
 </div>
 
-<div class="card">
- <h3>RISK MANAGEMENT</h3>
- <div class="label">Risk per trade (%)</div>
- <input type="number" placeholder="Contoh: 1">
- <div class="label" style="display:block;margin-top:12px">Account Balance (USD)</div>
- <input type="number" placeholder="Contoh: 100">
- <button onclick="alert('Kalkulator risiko akan dibangunkan dalam versi seterusnya.')">
- CALCULATE RISK
- </button>
+<div class="small" style="text-align:center;margin:25px 0">
+ AFIQ AI SIGNAL PRO V2<br>
+ ANALYSIS ONLY • MANUAL TRADING
 </div>
 
-<div class="footer">
- AFIQ AI SIGNAL PRO • VERSION 1.0<br>
- ANALYSIS ONLY — MANUAL TRADING<br>
- NOT FINANCIAL ADVICE
-</div>
+<script>
+async function updateGold(){
+ const price=document.getElementById("price");
+ const status=document.getElementById("status");
+ const updated=document.getElementById("updated");
+
+ try{
+  const response=await fetch("https://xaus.com/api/v1/spot?compact=1");
+  if(!response.ok) throw new Error("API unavailable");
+
+  const data=await response.json();
+
+  if(!data.spot_usd_oz) throw new Error("No price");
+
+  price.textContent="$"+Number(data.spot_usd_oz).toFixed(2);
+
+  const stale=data.data_state?.status!=="fresh" || data.stale===true;
+
+  status.textContent=stale?"STALE DATA":"LIVE ●";
+  status.className=stale?"orange":"green";
+
+  updated.textContent=new Date(
+   data.price_as_of || data.updated_at
+  ).toLocaleString("ms-MY");
+
+ }catch(error){
+  status.textContent="CONNECTION ERROR";
+  status.className="red";
+  price.textContent="Unavailable";
+ }
+}
+
+updateGold();
+setInterval(updateGold,60000);
+</script>
 
 </body>
 </html>
