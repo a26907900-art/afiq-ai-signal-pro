@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AFIQ AI SIGNAL PRO</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#080d14;color:#e8edf5;
+ font-family:Arial,sans-serif;padding:18px
+}
+.header{display:flex;justify-content:space-between;align-items:center}
+h2{margin:0;color:#65aaff}
+.badge{background:#17283a;padding:8px 12px;border-radius:20px;color:#65aaff;font-size:12px}
+.card{
+ background:#111b28;border:1px solid #26364a;
+ border-radius:14px;padding:17px;margin-top:16px
+}
+.label{font-size:12px;color:#8da0b8}
+.value{font-size:25px;font-weight:bold;margin-top:8px}
+.wait{color:#ffc65c}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.signal{
+ text-align:center;padding:22px;background:#182536;
+ border-radius:12px;margin-top:14px
+}
+.signal h1{font-size:32px;margin:8px;color:#ffc65c}
+.row{display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px solid #26364a}
+.green{color:#31d69a}
+.red{color:#ff6575}
+.orange{color:#ffc65c}
+.method{display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px solid #26364a}
+.small{font-size:12px;color:#8da0b8;line-height:1.6}
+button{
+ width:100%;padding:13px;border:0;border-radius:9px;
+ background:#2478db;color:white;font-size:15px;margin-top:12px
+}
+input{
+ width:100%;padding:12px;background:#080d14;color:white;
+ border:1px solid #34465d;border-radius:8px;margin-top:8px
+}
+.footer{text-align:center;color:#64758a;font-size:11px;margin:22px 0}
+</style>
+</head>
+<body>
+
+<div class="header">
+ <div>
+  <h2>AFIQ AI</h2>
+  <div class="small">SIGNAL PRO • TRADING DASHBOARD</div>
+ </div>
+ <span class="badge">● SYSTEM ONLINE</span>
+</div>
+
+<div class="card">
+ <div class="label">INSTRUMENT</div>
+ <div class="value">XAUUSD <span class="small">GOLD / USD</span></div>
+ <div class="row">
+  <span class="label">Broker</span><b>JustMarkets</b>
+ </div>
+ <div class="row">
+  <span class="label">Data feed</span><span class="orange">Belum disambungkan</span>
+ </div>
+</div>
+
+<div class="signal">
+ <div class="label">AI MARKET DIRECTION</div>
+ <h1>WAIT</h1>
+ <div class="small">Menunggu data pasaran dan pengesahan setup</div>
+</div>
+
+<div class="grid">
+ <div class="card">
+  <div class="label">ENTRY</div>
+  <div class="value">---</div>
+ </div>
+ <div class="card">
+  <div class="label">STOP LOSS</div>
+  <div class="value red">---</div>
+ </div>
+ <div class="card">
+  <div class="label">TAKE PROFIT 1</div>
+  <div class="value green">---</div>
+ </div>
+ <div class="card">
+  <div class="label">TAKE PROFIT 2</div>
+  <div class="value green">---</div>
+ </div>
+</div>
+
+<div class="card">
+ <h3>TIMEFRAME SCANNER</h3>
+ <div class="row"><span>H4 — Main Structure</span><b class="orange">WAIT</b></div>
+ <div class="row"><span>H1 — Trend Direction</span><b class="orange">WAIT</b></div>
+ <div class="row"><span>M15 — Main Setup</span><b class="orange">WAIT</b></div>
+ <div class="row"><span>M5 — Entry Confirmation</span><b class="orange">WAIT</b></div>
+ <div class="row"><span>M1 — Entry Detail</span><b class="orange">WAIT</b></div>
+</div>
+
+<div class="card">
+ <h3>6 TECHNICAL CONFIRMATIONS</h3>
+ <div class="method"><span>CRT</span><b class="orange">PENDING</b></div>
+ <div class="method"><span>FVG</span><b class="orange">PENDING</b></div>
+ <div class="method"><span>MSS / CHoCH</span><b class="orange">PENDING</b></div>
+ <div class="method"><span>MSNR</span><b class="orange">PENDING</b></div>
+ <div class="method"><span>Momentum Candle</span><b class="orange">PENDING</b></div>
+ <div class="method"><span>Liquidity Sweep</span><b class="orange">PENDING</b></div>
+</div>
+
+<div class="card">
+ <h3>MARKET CONDITION</h3>
+ <div class="row"><span>Market Structure</span><b class="orange">UNKNOWN</b></div>
+ <div class="row"><span>Trend Strength</span><b class="orange">UNKNOWN</b></div>
+ <div class="row"><span>Signal Status</span><b class="orange">WAITING</b></div>
+</div>
+
+<div class="card">
+ <h3>RISK MANAGEMENT</h3>
+ <div class="label">Risk per trade (%)</div>
+ <input type="number" placeholder="Contoh: 1">
+ <div class="label" style="display:block;margin-top:12px">Account Balance (USD)</div>
+ <input type="number" placeholder="Contoh: 100">
+ <button onclick="alert('Kalkulator risiko akan dibangunkan dalam versi seterusnya.')">
+ CALCULATE RISK
+ </button>
+</div>
+
+<div class="footer">
+ AFIQ AI SIGNAL PRO • VERSION 1.0<br>
+ ANALYSIS ONLY — MANUAL TRADING<br>
+ NOT FINANCIAL ADVICE
+</div>
+
+</body>
+</html>
