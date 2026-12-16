@@ -219,5 +219,106 @@ async function loadCandles(){
 loadCandles();
 setInterval(loadCandles,60000);</script>
 
-</body>
+<div class="card">
+<h3>AFIQ AI — STRUCTURE ANALYSIS</h3>
+
+<div class="row">
+<span>Liquidity Sweep</span>
+<b id="sweep" class="orange">SCANNING</b>
+</div>
+
+<div class="row">
+<span>MSS / CHoCH</span>
+<b id="mss" class="orange">SCANNING</b>
+</div>
+
+<div class="row">
+<span>Market Bias</span>
+<b id="bias" class="orange">WAIT</b>
+</div>
+
+<div class="row">
+<span>AI Explanation</span>
+<span id="reason">Collecting data...</span>
+</div>
+</div>
+
+<script>
+async function structureAnalysis(){
+
+try{
+
+const r = await fetch(
+"https://biquote.io/api/XAUUSD/ohlc?interval=15m&limit=60"
+);
+
+if(!r.ok) throw new Error("API error");
+
+const data = await r.json();
+
+const bars = data.bars
+.filter(b=>!b.isOpen)
+.reverse();
+
+if(bars.length < 20) throw new Error("Insufficient candles");
+
+const last = bars[bars.length-1];
+const previous = bars.slice(-21,-1);
+
+const oldHigh = Math.max(...previous.map(b=>b.high));
+const oldLow = Math.min(...previous.map(b=>b.low));
+
+let sweep = "NONE";
+let mss = "NONE";
+let bias = "WAIT";
+let reason = "No confirmed setup";
+
+if(last.low < oldLow && last.close > oldLow){
+ sweep = "SELL-SIDE SWEPT";
+}
+
+if(last.high > oldHigh && last.close < oldHigh){
+ sweep = "BUY-SIDE SWEPT";
+}
+
+const structure = bars.slice(-11,-1);
+const swingHigh = Math.max(...structure.map(b=>b.high));
+const swingLow = Math.min(...structure.map(b=>b.low));
+
+if(sweep==="SELL-SIDE SWEPT" &&
+ last.close > swingHigh){
+
+ mss="BULLISH MSS";
+ bias="BUY";
+ reason="Liquidity low swept + bullish structure break";
+
+}else if(sweep==="BUY-SIDE SWEPT" &&
+ last.close < swingLow){
+
+ mss="BEARISH MSS";
+ bias="SELL";
+ reason="Liquidity high swept + bearish structure break";
+
+}else{
+ reason="Waiting for structure confirmation";
+}
+
+document.getElementById("sweep").textContent=sweep;
+document.getElementById("mss").textContent=mss;
+document.getElementById("bias").textContent=bias;
+document.getElementById("reason").textContent=reason;
+
+}catch(e){
+
+document.getElementById("sweep").textContent="ERROR";
+document.getElementById("mss").textContent="ERROR";
+document.getElementById("bias").textContent="WAIT";
+document.getElementById("reason").textContent="Data unavailable";
+
+}
+}
+
+structureAnalysis();
+setInterval(structureAnalysis,60000);
+</script></body>
 </html>
