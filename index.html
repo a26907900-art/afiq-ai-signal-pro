@@ -103,9 +103,21 @@ Connecting candle data...
 
 <div class="card">
  <h3>MARKET CONDITION</h3>
- <div class="row"><span>Market Structure</span><b>UNKNOWN</b></div>
- <div class="row"><span>Trend Strength</span><b>UNKNOWN</b></div>
- <div class="row"><span>Signal Status</span><b class="orange">WAITING</b></div>
+
+ <div class="row">
+  <span>Market Structure</span>
+  <b id="marketStructure" class="orange">SCANNING</b>
+ </div>
+
+ <div class="row">
+  <span>Trend Strength</span>
+  <b id="trendStrength" class="orange">SCANNING</b>
+ </div>
+
+ <div class="row">
+  <span>Signal Status</span>
+  <b id="signalStatus" class="orange">WAITING</b>
+ </div>
 </div>
 
 <div class="small" style="text-align:center;margin:25px 0">
@@ -246,79 +258,181 @@ setInterval(loadCandles,60000);</script>
 <script>
 async function structureAnalysis(){
 
-try{
+ const el = id => document.getElementById(id);
 
-const r = await fetch(
-"https://biquote.io/api/XAUUSD/ohlc?interval=15m&limit=60"
-);
+ try {
 
-if(!r.ok) throw new Error("API error");
+  const response = await fetch(
+   "https://biquote.io/api/XAUUSD/ohlc?interval=15m&limit=60"
+  );
 
-const data = await r.json();
+  if(!response.ok) throw new Error("API ERROR");
 
-const bars = data.bars
-.filter(b=>!b.isOpen)
-.reverse();
+  const data = await response.json();
 
-if(bars.length < 20) throw new Error("Insufficient candles");
+  if(!Array.isArray(data.bars))
+   throw new Error("Invalid candle data");
 
-const last = bars[bars.length-1];
-const previous = bars.slice(-21,-1);
+  // Susun candle daripada lama kepada terbaru
+  const bars = data.bars
+   .filter(b => !b.isOpen)
+   .map(b => ({
+    time: new Date(b.openTime).getTime(),
+    open: Number(b.open),
+    high: Number(b.high),
+    low: Number(b.low),
+    close: Number(b.close)
+   }))
+   .filter(b =>
+    Number.isFinite(b.time) &&
+    Number.isFinite(b.open) &&
+    Number.isFinite(b.high) &&
+    Number.isFinite(b.low) &&
+    Number.isFinite(b.close)
+   )
+   .sort((a,b) => a.time-b.time);
 
-const oldHigh = Math.max(...previous.map(b=>b.high));
-const oldLow = Math.min(...previous.map(b=>b.low));
+  if(bars.length < 25)
+   throw new Error("Not enough closed candles");
 
-let sweep = "NONE";
-let mss = "NONE";
-let bias = "WAIT";
-let reason = "No confirmed setup";
+  const last = bars[bars.length-1];
 
-if(last.low < oldLow && last.close > oldLow){
- sweep = "SELL-SIDE SWEPT";
-}
+  // Liquidity Sweep
+  const previous = bars.slice(-21,-1);
 
-if(last.high > oldHigh && last.close < oldHigh){
- sweep = "BUY-SIDE SWEPT";
-}
+  const oldHigh = Math.max(
+   ...previous.map(b => b.high)
+  );
 
-const structure = bars.slice(-11,-1);
-const swingHigh = Math.max(...structure.map(b=>b.high));
-const swingLow = Math.min(...structure.map(b=>b.low));
+  const oldLow = Math.min(
+   ...previous.map(b => b.low)
+  );
 
-if(sweep==="SELL-SIDE SWEPT" &&
- last.close > swingHigh){
+  let sweep = "NONE";
+  let mss = "NONE";
+  let bias = "WAIT";
 
- mss="BULLISH MSS";
- bias="BUY";
- reason="Liquidity low swept + bullish structure break";
+  if(last.low < oldLow && last.close > oldLow){
+   sweep = "SELL-SIDE SWEPT";
+  }
 
-}else if(sweep==="BUY-SIDE SWEPT" &&
- last.close < swingLow){
+  if(last.high > oldHigh && last.close < oldHigh){
+   sweep = "BUY-SIDE SWEPT";
+  }
 
- mss="BEARISH MSS";
- bias="SELL";
- reason="Liquidity high swept + bearish structure break";
+  // Structure Break
+  const structure = bars.slice(-11,-1);
 
-}else{
- reason="Waiting for structure confirmation";
-}
+  const swingHigh = Math.max(
+   ...structure.map(b => b.high)
+  );
 
-document.getElementById("sweep").textContent=sweep;
-document.getElementById("mss").textContent=mss;
-document.getElementById("bias").textContent=bias;
-document.getElementById("reason").textContent=reason;
+  const swingLow = Math.min(
+   ...structure.map(b => b.low)
+  );
 
-}catch(e){
+  if(sweep === "SELL-SIDE SWEPT" &&
+     last.close > swingHigh){
 
-document.getElementById("sweep").textContent="ERROR";
-document.getElementById("mss").textContent="ERROR";
-document.getElementById("bias").textContent="WAIT";
-document.getElementById("reason").textContent="Data unavailable";
+   mss = "BULLISH MSS";
+   bias = "BUY";
 
-}
+  } else if(sweep === "BUY-SIDE SWEPT" &&
+            last.close < swingLow){
+
+   mss = "BEARISH MSS";
+   bias = "SELL";
+  }
+
+  // Market Structure
+  const recent = bars.slice(-20,-1);
+
+  const recentHigh = Math.max(
+   ...recent.map(b => b.high)
+  );
+
+  const recentLow = Math.min(
+   ...recent.map(b => b.low)
+  );
+
+  const firstClose = bars[bars.length-15].close;
+  const movement = last.close-firstClose;
+
+  let market = "RANGING";
+
+  if(last.close > recentHigh){
+   market = "BULLISH BREAKOUT";
+  } else if(last.close < recentLow){
+   market = "BEARISH BREAKOUT";
+  } else if(movement > 0){
+   market = "BULLISH";
+  } else if(movement < 0){
+   market = "BEARISH";
+  }
+
+  // Trend Strength
+  const trendBars = bars.slice(-15);
+
+  let totalRange = 0;
+
+  for(const b of trendBars){
+   totalRange += Math.max(b.high-b.low,0);
+  }
+
+  const netMove = Math.abs(
+   trendBars[trendBars.length-1].close -
+   trendBars[0].open
+  );
+
+  const strength = totalRange > 0
+   ? (netMove/totalRange)*100
+   : 0;
+
+  let strengthText = "WEAK";
+
+  if(strength >= 45){
+   strengthText = "STRONG";
+  } else if(strength >= 25){
+   strengthText = "MODERATE";
+  }
+
+  // Paparan
+  el("sweep").textContent = sweep;
+  el("mss").textContent = mss;
+  el("bias").textContent = bias;
+
+  el("marketStructure").textContent = market;
+
+  el("trendStrength").textContent =
+   strengthText + " (" + strength.toFixed(0) + "%)";
+
+  el("signalStatus").textContent =
+   bias === "WAIT" ? "WAITING" : "SETUP DETECTED";
+
+  el("reason").textContent =
+   "Market: " + market +
+   " | Trend: " + strengthText +
+   " | " + (mss === "NONE"
+   ? "Waiting for MSS confirmation"
+   : mss);
+
+ } catch(error){
+
+  console.error("Structure Analysis:",error);
+
+  el("sweep").textContent = "ERROR";
+  el("mss").textContent = "ERROR";
+  el("bias").textContent = "WAIT";
+  el("marketStructure").textContent = "DATA ERROR";
+  el("trendStrength").textContent = "DATA ERROR";
+  el("signalStatus").textContent = "WAITING";
+  el("reason").textContent = error.message;
+
+ }
 }
 
 structureAnalysis();
 setInterval(structureAnalysis,60000);
-</script></body>
+</script>
+</body>
 </html>
